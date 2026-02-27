@@ -1,0 +1,377 @@
+
+  /* This applies to the whole page logic */
+html {
+  scroll-behavior: smooth;
+}
+
+/* This adds "padding" to the anchor target so the fixed navbar 
+   doesn't cover the title when you scroll down */
+section {
+  scroll-margin-top: 70px; 
+}
+
+* {
+  box-sizing: border-box;
+}
+ .header-box {
+   background-color: #0000001f;
+   padding: 20px;
+   border: 1px solid #ccc;
+   border-radius: 30px;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+   /* NEW STUFF BELOW */
+   display: flex;
+   /* Turns on the "Flex" power */
+   align-items: center;
+   /* Aligns the image and text vertically */
+   justify-content: center;
+   /* Centers everything horizontally */
+   gap: 20px;
+   /* Puts space between the image and the title */
+
+ }
+
+ .content-box {
+   padding: 40px;
+   text-align: center;
+   background-color: #9291911f;
+   border-radius: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+ }
+
+ .navbar {
+  position: fixed;   /* This is the magic word */
+  top: 0;            /* Sticks it to the very top edge */
+  width: 100%;       /* Ensures it stretches across the screen */
+  z-index: 1000;     /* Keeps the nav on top of all other elements */
+  background-color: #333;
+  /* Dark grey */
+  padding: 15px;
+  display: flex;
+  justify-content: space-around;
+  /* This spreads the links out evenly */
+ }
+
+ .navbar a {
+   color: white;
+   /* Makes link text white */
+   text-decoration: none;
+   /* Removes the underline */
+   font-weight: bold;
+ }
+
+ footer {
+   margin-top: 50px;
+   padding: 30px;
+   background-color: #333;
+   color: white;
+   font-size: 0.8rem;
+   /* This makes the text a bit smaller */
+ }
+
+ /* Change link color when hovering */
+ .navbar a:hover {
+   color: lightblue;
+   text-decoration: underline;
+ }
+
+ /* Make the button grow slightly when hovering */
+ button:hover,
+ input[type="submit"]:hover {
+   background-color: darkblue;
+   color: white;
+   cursor: pointer;
+   transform: scale(1.1);
+   /* This makes it 10% bigger */
+   transition: 0.5s;
+   /* This makes the change smooth, not jumpy */
+ }
+
+ /* This code only runs if the screen is 600px wide or smaller */
+ @media (max-width: 600px) {
+   .header-box {
+     flex-direction: column;
+     /* Stacks the image and text vertically */
+     text-align: center;
+   }
+   body{
+    padding-top: 130px !important;
+    /* Adjusts for taller Navbar on small screens */
+   }
+   .navbar {
+     flex-direction: row;/* Keep it horizontal but small */
+     gap: 5px;/* Shrink the gap between links */
+     padding: 10px 0;/* Reduced from 15px to 10px */
+     justify-content: space-around;
+     height: auto;
+   }
+   .navbar a {
+    font-size: 0.8rem; /* Slightly smaller text for mobile */
+    padding: 5px 0;/* Tighten the space around each link */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Very faint line */
+  width: 80%; /* Don't make the line touch the edges */
+  margin: 0 auto;
+  }
+  .navbar a:last-child {
+  border-bottom: none; /* Remove line from the bottom link */
+}
+  .features {
+    flex-direction: column;
+    /* Stacks the feature cards vertically */
+    align-items: center;
+    padding: 40px 20px
+   }
+    .feature-card {
+      width: 100%;
+      /* Makes cards take up more space */
+      margin-bottom: 20px;
+    }
+  
+  /* ... your existing body and navbar fixes ... */
+
+  .logo-container {
+    flex-wrap: wrap;       /* The Magic Word: allows items to drop to next line */
+    justify-content: center;
+    gap: 30px;             /* We shrink the gap slightly so more fit per line */
+    padding: 0 20px;       /* Adds a little "safety buffer" on the sides */
+  }
+  
+  .logo-container i {
+    font-size: 2rem;       /* We shrink the logos slightly for mobile screens */
+  }
+}
+  /* END OF MEDIA QUERY */              
+  /* Hero Section Styles */ 
+ body {
+  font-family: 'Montserrat', sans-serif;
+  padding-top: 60px !important;/* Adjust this to match the height of your Navbar */
+
+ }
+
+ h1 {
+   font-weight: 700;
+   /* Makes the title bold and strong */
+   letter-spacing: -1px;
+   /* Makes it look like a modern logo */
+ }
+ .hero {
+  position: relative; /* Acts as an anchor for the child layer */
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  overflow: hidden; /* Clips the zooming edges */
+}
+
+/* This is the "Phantom Layer" that holds the image */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: linear-gradient(rgba(74, 57, 57, 0.612), rgba(0, 0, 0, 0.5)), url('the\ hover\ pic.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1; /* Pushes the image behind the text */
+  transition: transform 0.8s ease-in-out; /* We transition 'transform' instead of 'size' */
+}
+
+/* When the Hero is hovered, the Phantom Layer zooms */
+.hero:hover::before {
+  transform: scale(1.1); /* The smoother way to zoom */
+}
+ 
+ 
+
+ .cta-button {
+   background-color: #ffcc00;
+   /* A bright "Call to Action" color */
+   color: #333;
+   padding: 15px 30px;
+   text-decoration: none;
+   border-radius: 50px;
+   /* Makes it look like a modern pill-shaped button */
+   font-weight: bold;
+   display: inline-block;
+   margin-top: 20px;
+ }
+
+ .features {
+   display: flex;
+   justify-content: center;
+   padding: 80px 20px;
+   gap:20px;/* Controlled space between cards */
+   flex-wrap: wrap;/* Important: Allows cards to wrap to next line if screen is small */
+   background-color: #fff;
+ }
+
+ .feature-card {
+   text-align: center;
+   width: 25%;
+   /* Keeps them side-by-side */
+  flex: 1;  /* Allows cards to grow/shrink equally */
+  min-width: 250px; /* This prevents them from getting too skinny */
+   padding: 30px;/* Adds space inside so text doesn't touch the edge */
+   border-radius: 10px;
+   transition: all 0.3s ease;
+   /* Smooth transition for hover effects */
+   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+   /* Subtle shadow for depth */
+   background-color: white; /* Ensure background is solid */
+ }
+
+ .feature-card h3 {
+   margin-bottom: 15px;
+ }
+
+ .feature-card p {
+   color: #666;
+ }
+
+ /* Let's make the card "pop" when we hover! */
+ .feature-card:hover {
+   box-shadow: 0 10px 15px rgba(45, 4, 149, 0.251);
+   transform: translateY(-5px);
+ }
+
+ .feature-card i {
+   font-size: 3rem;
+   color: #0070cc;
+   margin-bottom: 15px;
+ }
+ .trust-bar {
+  background-color: #f4f4f4;
+  padding: 30px 0;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.trust-bar p {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #888;
+  margin-bottom: 15px;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px; /* Space between logos */
+  font-size: 2.5rem;
+  color: #bbb; /* Grey logos look more professional than colored ones */
+}
+
+/* Make logos turn to their real colors on hover */
+.logo-container i {
+  transition: all 0.3s ease;
+}
+
+.fa-google:hover { color: #4285F4; }
+.fa-amazon:hover { color: #FF9900; }
+.fa-apple:hover { color: #555555; }
+.fa-microsoft:hover { color: #00A4EF; }
+.fa-slack:hover { color: #4A154B; }
+ .testimonials {
+  padding: 80px 20px;
+  background-color: #2c3e50; /* A deep, professional blue */
+  color: white;
+  text-align: center;
+}
+
+.testimonial-card {
+  max-width: 800px;
+  margin: 0 auto; /* Centers the card horizontally */
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+.testimonial-card h4 {
+  margin-top: 20px;
+  font-style: normal;
+  color: #ffcc00; /* Matching our CTA button color for consistency */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.content-box form {
+  display: flex;
+  flex-direction: column; /* Stacks label and input */
+  align-items: flex-start; /* Aligns text to the left */
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.content-box input[type="text"],
+.content-box input[type="email"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box; /* IMPORTANT: Keeps padding inside the width */
+}
+.main-footer {
+  background-color: #1a1a1a;
+  color: white;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+  font-size: 1.5rem;
+}
+
+.social-links a {
+  color: white;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* The Logic: Make them grow and change color on hover */
+.social-links a:hover {
+  color: #ffcc00; /* Matching our theme color */
+  transform: translateY(-5px); /* Moves it up slightly */
+}
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #ffcc00; /* Your brand accent color */
+  color: #1a1a1a;
+  border: none;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none; /* Hidden by default */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 2000;
+  transition: transform 0.3s ease;
+}
+
+.back-to-top:hover {
+  transform: scale(1.1);
+}
+.secondary-button {
+  padding: 15px 30px;
+  border: 2px solid white;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  margin-left: 10px;
+  transition: all 0.3s ease;
+}
+
+.secondary-button:hover {
+  background-color: white;
+  color: #1a1a1a;
+}

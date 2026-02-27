@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>My Awesome Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet"href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+ <nav class="navbar">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+</nav>
+<section class="hero">
+  <div class="hero-content">
+    <h1>Building Trust, One Click at a Time</h1>
+    <p>Join thousands of people who rely on our secure services every day.</p>
+    <a href="#" class="cta-button">Get Started Now</a>
+  <div class="hero-btns">
+  <a href="#features" class="cta-button">Join the Mission</a>
+  <a href="#" class="secondary-button">View Pitch Deck</a>
+</div>
+  </div>
+</section>
+<section class="trust-bar">
+  <p>TRUSTED BY TOP INNOVATORS:</p>
+  <div class="logo-container">
+    <i class="fab fa-google"></i>
+    <i class="fab fa-amazon"></i>
+    <i class="fab fa-apple"></i>
+    <i class="fab fa-microsoft"></i>
+    <i class="fab fa-slack"></i>
+  </div>
+</section>
+<section class="features">
+  <div class="feature-card">
+    <i class="fas fa-shield-alt"></i>
+    <h3>Secure</h3>
+    <p>We use the highest encryption for your safety.</p>
+  </div>
+  <div class="feature-card">
+    <i class="fas fa-bolt"></i>
+    <h3>Fast</h3>
+    <p>Our servers respond in milliseconds.</p>
+  </div>
+
+  <div class="feature-card">
+    <i class="fas fa-heart"></i>
+    <h3>Trusted</h3>
+    <p>Loved by over 50,000 users worldwide.</p>
+  </div>
+</section>
+ <section class="testimonials">
+  <h2>What Our Users Say</h2>
+  <div class="testimonial-card">
+    <p>"This service completely changed how I handle my online security. The trust is real!"</p>
+    <h4>- Alex Johnson, Tech Lead</h4>
+  </div>
+</section>
+  <div class="header-box">
+    <img src="the bottom pic.jpg" width="390">
+    <h2>The site where trust meets together</h2>
+  </div>
+
+  <div class="content-box">
+    <form id="contactForm">
+  <label for="fname">First Name:</label><br>
+  <input type="text" id="fname" name="fname" placeholder="Your name.."><br><br>
+  
+  <label for="email">Email Address:</label><br>
+  <input type="email" id="email" name="email" placeholder="Your email.."><br><br>
+  
+  <input type="submit" value="Submit">
+</form>
+    <p>You will experience a great trust by our service</p>
+    <button id="myButton">Join us</button>
+  </div>
+<footer class="main-footer">
+  <div class="footer-content">
+    <p>&copy; 2026 My Awesome Site. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </div>
+</footer>
+<button id="backToTop" class="back-to-top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+ <script>
+  // Contact Form Logic
+  const myForm = document.getElementById('contactForm');
+  myForm.onsubmit = function(event) {
+    event.preventDefault(); 
+    const userName = document.getElementById('fname').value;
+    alert("Thank you, " + userName + "! We will contact you soon.");
+  };
+
+  // Back to Top Button Logic
+  const backBtn = document.getElementById("backToTop");
+  window.addEventListener("scroll", () => {
+    if (window.pageYOffset > 400) {
+      backBtn.style.display = "flex";
+      backBtn.style.opacity = "1";
+    } else {
+      backBtn.style.opacity = "0";
+      setTimeout(() => { 
+          if(window.pageYOffset <= 400) backBtn.style.display = "none"; 
+      }, 300);
+    }
+  });
+
+  backBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
